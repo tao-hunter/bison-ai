@@ -7,11 +7,14 @@ BisonAI
 - [About The App](#about-the-app)
 - [Technologies](#technologies)
 - [Setup](#setup)
+- [Usage](#usage)
 - [Status](#status)
 
 ## About The App
 
 There's a google sheet with an address column. For every row in there, following actions are done.
+
+Logic:
 
 - Create a Google Maps API and capture satellite images of the address
 - Make an OpenAI API call to gpt4o with the image uploaded and a prompt.
@@ -29,7 +32,25 @@ There's a google sheet with an address column. For every row in there, following
 - run `py -m venv env` to set up virtual environment
 - navigate to the `env/Scripts` direction and activate
 - run `pip install -r requirements.txt` to install necessary modules
-- run `python main.py`
+
+## Usage:
+
+- For a CSV file:
+
+  ```sh
+  python bison.py --csv addresses.csv
+  ```
+
+- For a Google Sheets URL:
+
+  ```sh
+  python bison.py --gsheets <Google_Sheets_URL>
+  ```
+
+- For a single address:
+  ```sh
+  python bison.py --address "1234 Elm Street, Springfield, IL 62704"
+  ```
 
 ## Status
 
