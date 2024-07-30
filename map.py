@@ -15,5 +15,7 @@ def get_lat_lng(api_key, address):
         return None, None
 
 
-def generate_static_map_url(api_key, latitude, longitude, zoom=15, size="600x400"):
-    return f"https://maps.googleapis.com/maps/api/staticmap?center={latitude},{longitude}&zoom={zoom}&size={size}&key={api_key}"
+def generate_static_map_url(
+    api_key, latitude, longitude, zoom=15, size="600x400", map_type="satellite"
+):
+    return f"https://maps.googleapis.com/maps/api/staticmap?center={latitude},{longitude}&zoom={zoom}&size={size}&key={api_key}&map_type={map_type}"

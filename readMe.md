@@ -1,6 +1,4 @@
-# Project Title
-
-BisonAI
+# BisonAI
 
 ## Table of Content:
 
