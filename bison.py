@@ -73,6 +73,7 @@ def process_single_address(address):
                 "proximity": response_json["proximity"], 
                 "undeveloped" : response_json["undeveloped"],
                 "image_url" : url,
+                "number_of_access_points" : response_json["number_of_access_points"],
             }
             return ret
     

@@ -10,12 +10,14 @@ SYSTEM_PROMPT_TEMPLATE = """I am assessing commercial properties for purchase an
 - Being able to get trucks in and out two ways makes a piece of land more valuable. The quality of these access points also matters, stop signs, light width etc.  
 - proximity to major infrastructure roads matters as well, how close to the freeway etc.  
 
-Provide analyze of the given image into a JSON format.  
+
+Provide analyze of the given image into a JSON format. The building you are evaluating will either have the red pin or the red pin will be the closest to the building
 You must only provide JSON of following format.  
 
 {  
   "access_point_quality": ACCESS_POINT_QUAULITY,  
-  "circulation": CIRCULATION,  
+  "circulation": CIRCULATION,
+  "number_of_access_points" : Number of available access points in the building,
   "proximity": PROXIMITY_TO_MAJOR_INFRASTRUCTURE_ROADS  
   "undeveloped": IS_THERE_UNDEVELOPED_LAND_NEARBY  
 }  
