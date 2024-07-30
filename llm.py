@@ -1,5 +1,7 @@
-from openai import OpenAI
+import openai 
 import json
+import gentrace
+import os
 
 SYSTEM_PROMPT_TEMPLATE = """I am assessing commercial properties for purchase and you are going to be my evaluator. I am going to upload satellite imagery of potential properties. You will see different types of properties, some with surrounding properties and/or land as part of the image. There are a few things that make a property a good potential buy.  
 - Ease of Circulation of trucks around a property  
@@ -19,12 +21,14 @@ You must only provide JSON of following format.
 }  
 """
 
-client = OpenAI()
-
 
 def evaluate_property(image_url, api_key):
-    client.api_key = api_key
+    gentrace.init(api_key=os.getenv("GENTRACE_API_KEY"))
+    client = gentrace.OpenAI(api_key=os.getenv("OPENAI_KEY"))
+
+    
     response = client.chat.completions.create(
+        pipeline_slug="bison-property-evaluator",
         model="gpt-4o-mini",
         messages=[
             {

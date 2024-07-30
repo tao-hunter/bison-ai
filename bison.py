@@ -4,6 +4,7 @@ import pandas as pd
 import os
 import requests
 import json
+import gentrace
 
 from map import get_lat_lng, generate_static_map_url
 from llm import evaluate_property
@@ -15,8 +16,11 @@ GOOGLE_MAP_API_KEY = os.getenv("GOOGLE_MAP_API_KEY")
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 GOOGLE_SHEET_CREDENTIALS = os.getenv("GOOGLE_SHEET_CREDENTIALS")
 
+gentrace.init(api_key=os.getenv("GENTRACE_API_KEY"))
+
 
 def process_addresses(api_key, df):
+
     urls = []
 
     df["Access Point Quality"] = ""
@@ -35,7 +39,7 @@ def process_addresses(api_key, df):
             url = "Geocoding Failed"
         else:
             url = generate_static_map_url(
-                api_key, latitude, longitude, zoom=15, size="600x400"
+                api_key, latitude, longitude, zoom=17, size="600x400"
             )
             response_json = evaluate_property(url, OPENAI_API_KEY)
             if response_json:
@@ -48,35 +52,35 @@ def process_addresses(api_key, df):
 
     return df
 
-
-def process_single_address(api_key, address):
-    latitude, longitude = get_lat_lng(api_key, address)
+def process_single_address(address):
+    latitude, longitude = get_lat_lng(GOOGLE_MAP_API_KEY, address)
 
     if latitude is None or longitude is None:
         print(f"Failed to geocode address: {address}")
         return
     else:
         url = generate_static_map_url(
-            api_key, latitude, longitude, zoom=15, size="600x400"
+            GOOGLE_MAP_API_KEY, latitude, longitude, zoom=17, size="600x600"
         )
-        # Download the image
-        image_filename = "map_image.png"
-        response = requests.get(url)
-        if response.status_code == 200:
-            with open(image_filename, "wb") as f:
-                f.write(response.content)
-            print(f"Map image saved to {image_filename}")
-        else:
-            print(f"Failed to download image from {url}")
-            return
 
         response_json = evaluate_property(url, OPENAI_API_KEY)
         if response_json:
             print("LLM Response:")
             print(json.dumps(response_json, indent=2))
+            ret = {
+                "access_point_quality": response_json["access_point_quality"],
+                "circulation": response_json["circulation"],
+                "proximity": response_json["proximity"], 
+                "undeveloped" : response_json["undeveloped"],
+                "image_url" : url,
+            }
+            return ret
+    
+    return {}
+    
 
 
-def main():
+def other():
     parser = argparse.ArgumentParser(
         description="Process addresses from a CSV file, Google Sheets URL, or a single address."
     )
@@ -105,5 +109,3 @@ def main():
     print("Processing complete. Check the output file for results.")
 
 
-if __name__ == "__main__":
-    main()
