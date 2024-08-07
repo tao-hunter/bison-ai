@@ -2,11 +2,13 @@
 
 ## Table of Content:
 
-- [About The App](#about-the-app)
-- [Technologies](#technologies)
-- [Setup](#setup)
-- [Usage](#usage)
-- [Status](#status)
+- [Project Title](#project-title)
+  - [Table of Content:](#table-of-content)
+  - [About The App](#about-the-app)
+  - [Technologies](#technologies)
+  - [Setup](#setup)
+  - [Usage:](#usage)
+  - [Status](#status)
 
 ## About The App
 
@@ -53,3 +55,9 @@ Logic:
 ## Status
 
 BisonAI is in process.
+
+
+function deploy command 
+```
+gcloud functions deploy bison_demo --runtime=python312 --region=us-central1 --source=. --entry-point=infer  --trigger-http --set-env-vars GENTRACE_API_KEY=<KEY>,GOOGLE_MAP_API_KEY=<KEY>,OPENAI_API_KEY=<KEY>
+```
